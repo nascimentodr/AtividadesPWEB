@@ -46,10 +46,15 @@ app.get("/api/categorias/", function(req,res) {
 });
 
 
-//
+// REALIZAR O TRATAMETO
 app.get("/api/categorias/:id", function(req, res) {
   const id = Number(req.params.id);
   const categoria = categorias.find(categ => categ.id === id);
+
+  if (!categoria) {
+    return res.status(404).json({error: "Categoria não encontrada"});
+  }
+  
   res.status(200).json(categoria);
 });
 
