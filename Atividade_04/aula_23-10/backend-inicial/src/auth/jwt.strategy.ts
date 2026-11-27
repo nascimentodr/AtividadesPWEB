@@ -7,7 +7,7 @@ import { Request } from 'express';
 export class JwtStrategy extends PassportStrategy(Strategy) {
   constructor() {
     super({
-      // Lê o token do COOKIE httpOnly "access_token" (não do header Authorization).
+      // Lê o token do COOKIE httpOnly (não do header Authorization).
       jwtFromRequest: ExtractJwt.fromExtractors([
         (req: Request) => req?.cookies?.access_token ?? null,
       ]),
@@ -16,7 +16,7 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
     });
   }
 
-  // O que retornamos aqui vira req.user. Lemos o "sub" (id) do token no servidor.
+  // O retorno vira req.user. Expomos o sub (id) e o email lidos do token.
   async validate(payload: { sub: number; email: string }) {
     return {
       userId: payload.sub,
