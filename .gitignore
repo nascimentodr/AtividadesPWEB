@@ -2,6 +2,8 @@
 # .gitignore — Aula 04 (To-Do List / Introdução a API REST)
 # ==========================================================================
 
+/Atividade_05/aula_06-11/backend-inicial/.env
+
 # Material do professor (mantido fora do repositório dos alunos).
 ROTEIRO-AULA.md
 *.pdf
